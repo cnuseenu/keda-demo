@@ -1,0 +1,24 @@
+# IDEs and Editors
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.~lock*
+
+# Mac
+.DS_Store
+
+# Logs
+logs/
+*.log
+
+# Java build artifacts
+app/target/
+app/build/
+app/.gradle/
+app/out/
+app/bin/
+
+# Temporaries
+**/tmp/

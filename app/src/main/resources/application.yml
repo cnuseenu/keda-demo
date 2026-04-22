@@ -1,0 +1,37 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: hello-keda-demo
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
+  endpoint:
+    health:
+      show-details: always
+  tracing:
+    sampling:
+      probability: 1.0           # 100% sampling for demo predictability
+  otlp:
+    tracing:
+      endpoint: http://tempo.logging.svc.cluster.local:4318/v1/traces
+      connect-timeout: 2s         # Fast fail if Tempo is unreachable
+      read-timeout: 5s
+  prometheus:
+    metrics:
+      export:
+        enabled: true
+  metrics:
+    tags:
+      application: hello-keda-demo
+    distribution:
+      percentiles-histogram:
+        http.server.requests: true
+
+logging:
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss.SSS} %-5level [%thread] [traceId=%X{traceId}, spanId=%X{spanId}] %logger - %msg%n"

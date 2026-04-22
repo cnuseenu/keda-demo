@@ -1,0 +1,52 @@
+apiVersion: keda.sh/v1alpha1
+kind: ScaledObject
+metadata:
+  name: hello-keda-demo-so
+  namespace: demo
+spec:
+  scaleTargetRef:
+    name: hello-keda-demo
+  minReplicaCount: 0
+  maxReplicaCount: 6
+  pollingInterval: 5
+  cooldownPeriod: 30
+  triggers:
+
+    # ─────────────────────────────────────────────
+    # TRIGGER 1: Wake-up from Zero (Traffic-based)
+    # ─────────────────────────────────────────────
+    - type: prometheus
+      metadata:
+        serverAddress: http://kube-prometheus-stack-prometheus.monitoring.svc.cluster.local:9090
+        metricName: network_wake_up
+        query: sum(rate(container_network_receive_bytes_total{namespace="demo"}[1m]))
+        threshold: "100000"
+
+    # ─────────────────────────────────────────────
+    # TRIGGER 2: User Impact Scaling (SRE logic)
+    # ─────────────────────────────────────────────
+    - type: prometheus
+      metadata:
+        serverAddress: http://kube-prometheus-stack-prometheus.monitoring.svc.cluster.local:9090
+        metricName: demo_user_impact_score
+        query: max(demo_user_impact_score{application="hello-keda-demo"})
+        threshold: "20"
+        metricType: Value
+
+    # ─────────────────────────────────────────────
+    # TRIGGER 3: Cron-based Scaling (COMMENTED FOR DEMO)
+    # ─────────────────────────────────────────────
+    # This trigger shows time-based scaling (e.g., peak hours)
+    # Great for predictable traffic like:
+    # - Office hours
+    # - Sale events
+    # - Batch jobs
+    #
+    # ❗ COMMENTED intentionally — used only for explanation
+    #
+    # - type: cron
+    #   metadata:
+    #     timezone: Asia/Kolkata
+    #     start: "0 9 * * *"      # Scale up at 9 AM
+    #     end: "0 18 * * *"       # Scale down at 6 PM
+    #     desiredReplicas: "3"    # Keep 3 pods during this window

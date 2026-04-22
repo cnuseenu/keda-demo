@@ -1,0 +1,48 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: hello-keda-demo
+  namespace: demo
+  labels:
+    app: hello-keda-demo
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: hello-keda-demo
+  template:
+    metadata:
+      labels:
+        app: hello-keda-demo
+      annotations:
+        prometheus.io/scrape: "true"
+        prometheus.io/port: "8080"
+        prometheus.io/path: "/actuator/prometheus"
+    spec:
+      containers:
+        - name: app
+          image: hello-keda-demo:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              cpu: "150m"      # Low request: HPA Act 1 math stays correct
+              memory: "256Mi"
+            limits:
+              cpu: "500m"      # Hard cap prevents runaway JVM startup bursts
+              memory: "384Mi"
+          readinessProbe:
+            httpGet:
+              path: /actuator/health
+              port: 8080
+            initialDelaySeconds: 60   # Give JVM time to start + compile
+            periodSeconds: 5
+            failureThreshold: 6
+          livenessProbe:
+            httpGet:
+              path: /actuator/health
+              port: 8080
+            initialDelaySeconds: 150  # Only restart if truly dead
+            periodSeconds: 10
+            failureThreshold: 3

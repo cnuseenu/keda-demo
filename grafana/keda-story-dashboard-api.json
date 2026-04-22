@@ -1,0 +1,1714 @@
+{
+  "dashboard": {
+    "id": null,
+    "uid": "keda-story-demo",
+    "title": "KEDA Demo \u2014 HPA vs KEDA Story",
+    "tags": [
+      "keda",
+      "demo",
+      "hpa",
+      "story",
+      "sre"
+    ],
+    "timezone": "browser",
+    "schemaVersion": 39,
+    "version": 1,
+    "refresh": "5s",
+    "graphTooltip": 1,
+    "panels": [
+      {
+        "id": 100,
+        "type": "row",
+        "title": "\ud83c\udfaf Mission Control",
+        "gridPos": {
+          "x": 0,
+          "y": 0,
+          "w": 24,
+          "h": 1
+        },
+        "collapsed": false,
+        "panels": []
+      },
+      {
+        "id": 1,
+        "title": "\ud83d\udca5 User Impact Score",
+        "type": "gauge",
+        "gridPos": {
+          "x": 0,
+          "y": 1,
+          "w": 4,
+          "h": 8
+        },
+        "datasource": {
+          "type": "prometheus",
+          "uid": "prometheus"
+        },
+        "targets": [
+          {
+            "refId": "A",
+            "expr": "max(demo_user_impact_score{application=\"hello-keda-demo\"})",
+            "datasource": {
+              "type": "prometheus",
+              "uid": "prometheus"
+            }
+          }
+        ],
+        "options": {
+          "reduceOptions": {
+            "values": false,
+            "calcs": [
+              "lastNotNull"
+            ],
+            "fields": ""
+          },
+          "showThresholdLabels": true,
+          "showThresholdMarkers": true
+        },
+        "fieldConfig": {
+          "defaults": {
+            "unit": "none",
+            "min": 0,
+            "max": 100,
+            "thresholds": {
+              "mode": "absolute",
+              "steps": [
+                {
+                  "color": "#73BF69",
+                  "value": null
+                },
+                {
+                  "color": "#FADE2A",
+                  "value": 30
+                },
+                {
+                  "color": "#F2495C",
+                  "value": 60
+                }
+              ]
+            }
+          },
+          "overrides": []
+        }
+      },
+      {
+        "id": 2,
+        "title": "\u26a1 Replicas (KEDA target: 1\u21926)",
+        "type": "stat",
+        "gridPos": {
+          "x": 4,
+          "y": 1,
+          "w": 4,
+          "h": 4
+        },
+        "datasource": {
+          "type": "prometheus",
+          "uid": "prometheus"
+        },
+        "targets": [
+          {
+            "refId": "A",
+            "expr": "max(kube_deployment_status_replicas{namespace=\"demo\",deployment=\"hello-keda-demo\"})",
+            "datasource": {
+              "type": "prometheus",
+              "uid": "prometheus"
+            }
+          }
+        ],
+        "options": {
+          "reduceOptions": {
+            "values": false,
+            "calcs": [
+              "lastNotNull"
+            ],
+            "fields": ""
+          },
+          "textMode": "value",
+          "colorMode": "background",
+          "graphMode": "area",
+          "justifyMode": "center",
+          "text": {
+            "titleSize": 12,
+            "valueSize": 64
+          }
+        },
+        "fieldConfig": {
+          "defaults": {
+            "unit": "short",
+            "thresholds": {
+              "mode": "absolute",
+              "steps": [
+                {
+                  "color": "#73BF69",
+                  "value": null
+                },
+                {
+                  "color": "#FADE2A",
+                  "value": 2
+                },
+                {
+                  "color": "#F2495C",
+                  "value": 5
+                }
+              ]
+            }
+          },
+          "overrides": []
+        }
+      },
+      {
+        "id": 3,
+        "title": "\ud83d\udd25 Queue Backlog",
+        "type": "stat",
+        "gridPos": {
+          "x": 4,
+          "y": 5,
+          "w": 4,
+          "h": 4
+        },
+        "datasource": {
+          "type": "prometheus",
+          "uid": "prometheus"
+        },
+        "targets": [
+          {
+            "refId": "A",
+            "expr": "max(demo_queue_backlog{application=\"hello-keda-demo\"})",
+            "datasource": {
+              "type": "prometheus",
+              "uid": "prometheus"
+            }
+          }
+        ],
+        "options": {
+          "reduceOptions": {
+            "values": false,
+            "calcs": [
+              "lastNotNull"
+            ],
+            "fields": ""
+          },
+          "textMode": "value",
+          "colorMode": "background",
+          "graphMode": "area",
+          "justifyMode": "center",
+          "text": {
+            "titleSize": 12,
+            "valueSize": 64
+          }
+        },
+        "fieldConfig": {
+          "defaults": {
+            "unit": "short",
+            "thresholds": {
+              "mode": "absolute",
+              "steps": [
+                {
+                  "color": "#73BF69",
+                  "value": null
+                },
+                {
+                  "color": "#FADE2A",
+                  "value": 2
+                },
+                {
+                  "color": "#F2495C",
+                  "value": 4
+                }
+              ]
+            }
+          },
+          "overrides": []
+        }
+      },
+      {
+        "id": 4,
+        "title": "\ud83d\udcc8 Traffic (req/s)",
+        "type": "stat",
+        "gridPos": {
+          "x": 8,
+          "y": 1,
+          "w": 4,
+          "h": 4
+        },
+        "datasource": {
+          "type": "prometheus",
+          "uid": "prometheus"
+        },
+        "targets": [
+          {
+            "refId": "A",
+            "expr": "sum(rate(http_server_requests_seconds_count{application=\"hello-keda-demo\"}[1m]))",
+            "datasource": {
+              "type": "prometheus",
+              "uid": "prometheus"
+            }
+          }
+        ],
+        "options": {
+          "reduceOptions": {
+            "values": false,
+            "calcs": [
+              "lastNotNull"
+            ],
+            "fields": ""
+          },
+          "textMode": "value",
+          "colorMode": "background",
+          "graphMode": "area",
+          "justifyMode": "center",
+          "text": {
+            "titleSize": 12,
+            "valueSize": 56
+          }
+        },
+        "fieldConfig": {
+          "defaults": {
+            "unit": "reqps",
+            "thresholds": {
+              "mode": "absolute",
+              "steps": [
+                {
+                  "color": "#5794F2",
+                  "value": null
+                }
+              ]
+            }
+          },
+          "overrides": []
+        }
+      },
+      {
+        "id": 5,
+        "title": "\ud83d\udeab Errors \u2014 429 Rate (req/s)",
+        "type": "stat",
+        "gridPos": {
+          "x": 8,
+          "y": 5,
+          "w": 4,
+          "h": 4
+        },
+        "datasource": {
+          "type": "prometheus",
+          "uid": "prometheus"
+        },
+        "targets": [
+          {
+            "refId": "A",
+            "expr": "sum(rate(http_server_requests_seconds_count{application=\"hello-keda-demo\",status=\"429\"}[1m])) or vector(0)",
+            "datasource": {
+              "type": "prometheus",
+              "uid": "prometheus"
+            }
+          }
+        ],
+        "options": {
+          "reduceOptions": {
+            "values": false,
+            "calcs": [
+              "lastNotNull"
+            ],
+            "fields": ""
+          },
+          "textMode": "value",
+          "colorMode": "background",
+          "graphMode": "area",
+          "justifyMode": "center",
+          "text": {
+            "titleSize": 12,
+            "valueSize": 56
+          }
+        },
+        "fieldConfig": {
+          "defaults": {
+            "unit": "reqps",
+            "thresholds": {
+              "mode": "absolute",
+              "steps": [
+                {
+                  "color": "#73BF69",
+                  "value": null
+                },
+                {
+                  "color": "#FADE2A",
+                  "value": 0.5
+                },
+                {
+                  "color": "#F2495C",
+                  "value": 2
+                }
+              ]
+            }
+          },
+          "overrides": []
+        }
+      },
+      {
+        "id": 6,
+        "title": "\ud83d\udda5\ufe0f Total CPU Utilisation (%)",
+        "type": "stat",
+        "gridPos": {
+          "x": 12,
+          "y": 1,
+          "w": 6,
+          "h": 4
+        },
+        "datasource": {
+          "type": "prometheus",
+          "uid": "prometheus"
+        },
+        "targets": [
+          {
+            "refId": "A",
+            "expr": "sum(rate(container_cpu_usage_seconds_total{namespace=\"demo\",pod=~\"hello-keda-demo.*\",container=\"app\"}[1m])) / sum(kube_pod_container_resource_limits{namespace=\"demo\",resource=\"cpu\",container=\"app\"}) * 100",
+            "datasource": {
+              "type": "prometheus",
+              "uid": "prometheus"
+            }
+          }
+        ],
+        "options": {
+          "reduceOptions": {
+            "values": false,
+            "calcs": [
+              "lastNotNull"
+            ],
+            "fields": ""
+          },
+          "textMode": "value",
+          "colorMode": "background",
+          "graphMode": "area",
+          "justifyMode": "center",
+          "text": {
+            "titleSize": 12,
+            "valueSize": 56
+          }
+        },
+        "fieldConfig": {
+          "defaults": {
+            "unit": "percent",
+            "thresholds": {
+              "mode": "absolute",
+              "steps": [
+                {
+                  "color": "#73BF69",
+                  "value": null
+                },
+                {
+                  "color": "#FADE2A",
+                  "value": 30
+                },
+                {
+                  "color": "#F2495C",
+                  "value": 60
+                }
+              ]
+            }
+          },
+          "overrides": []
+        }
+      },
+      {
+        "id": 8,
+        "title": "\ud83d\udcbe Total Memory Utilisation (%)",
+        "type": "stat",
+        "gridPos": {
+          "x": 18,
+          "y": 1,
+          "w": 6,
+          "h": 4
+        },
+        "datasource": {
+          "type": "prometheus",
+          "uid": "prometheus"
+        },
+        "targets": [
+          {
+            "refId": "A",
+            "expr": "sum(container_memory_working_set_bytes{namespace=\"demo\",pod=~\"hello-keda-demo.*\",container=\"app\"}) / sum(kube_pod_container_resource_limits{namespace=\"demo\",resource=\"memory\",container=\"app\"}) * 100",
+            "datasource": {
+              "type": "prometheus",
+              "uid": "prometheus"
+            }
+          }
+        ],
+        "options": {
+          "reduceOptions": {
+            "values": false,
+            "calcs": [
+              "lastNotNull"
+            ],
+            "fields": ""
+          },
+          "textMode": "value",
+          "colorMode": "background",
+          "graphMode": "area",
+          "justifyMode": "center",
+          "text": {
+            "titleSize": 12,
+            "valueSize": 48
+          }
+        },
+        "fieldConfig": {
+          "defaults": {
+            "unit": "percent",
+            "thresholds": {
+              "mode": "absolute",
+              "steps": [
+                {
+                  "color": "#73BF69",
+                  "value": null
+                },
+                {
+                  "color": "#FADE2A",
+                  "value": 70
+                },
+                {
+                  "color": "#F2495C",
+                  "value": 90
+                }
+              ]
+            }
+          },
+          "overrides": []
+        }
+      },
+      {
+        "id": 106,
+        "type": "row",
+        "title": "\ud83d\udd0d Distributed Traces (Tempo)",
+        "gridPos": {
+          "x": 0,
+          "y": 5,
+          "w": 24,
+          "h": 1
+        },
+        "collapsed": false,
+        "panels": []
+      },
+      {
+        "id": 70,
+        "title": "Recent Traces (429 Errors)",
+        "type": "table",
+        "gridPos": {
+          "x": 0,
+          "y": 6,
+          "w": 24,
+          "h": 7
+        },
+        "datasource": {
+          "type": "tempo",
+          "uid": "tempo"
+        },
+        "targets": [
+          {
+            "refId": "A",
+            "datasource": {
+              "type": "tempo",
+              "uid": "tempo"
+            },
+            "queryType": "search",
+            "tags": [
+              {
+                "key": "http.status_code",
+                "operator": "=",
+                "value": "429"
+              }
+            ],
+            "limit": 10
+          }
+        ],
+        "options": {
+          "showTypeIcons": true,
+          "sortBy": [
+            {
+              "displayName": "Start time",
+              "desc": true
+            }
+          ]
+        }
+      },
+      {
+        "id": 9,
+        "title": "\u23f1\ufe0f Latency P95 (ms)",
+        "type": "stat",
+        "gridPos": {
+          "x": 16,
+          "y": 5,
+          "w": 4,
+          "h": 4
+        },
+        "datasource": {
+          "type": "prometheus",
+          "uid": "prometheus"
+        },
+        "targets": [
+          {
+            "refId": "A",
+            "expr": "1000*histogram_quantile(0.95,sum(rate(http_server_requests_seconds_bucket{application=\"hello-keda-demo\",uri=\"/api/work\"}[1m]))by(le))",
+            "datasource": {
+              "type": "prometheus",
+              "uid": "prometheus"
+            }
+          }
+        ],
+        "options": {
+          "reduceOptions": {
+            "values": false,
+            "calcs": [
+              "lastNotNull"
+            ],
+            "fields": ""
+          },
+          "textMode": "value",
+          "colorMode": "background",
+          "graphMode": "area",
+          "justifyMode": "center",
+          "text": {
+            "titleSize": 12,
+            "valueSize": 48
+          }
+        },
+        "fieldConfig": {
+          "defaults": {
+            "unit": "ms",
+            "thresholds": {
+              "mode": "absolute",
+              "steps": [
+                {
+                  "color": "#73BF69",
+                  "value": null
+                },
+                {
+                  "color": "#FADE2A",
+                  "value": 5000
+                },
+                {
+                  "color": "#F2495C",
+                  "value": 15000
+                }
+              ]
+            }
+          },
+          "overrides": []
+        }
+      },
+      {
+        "id": 10,
+        "title": "\ud83e\uddf5 Active Threads",
+        "type": "stat",
+        "gridPos": {
+          "x": 20,
+          "y": 1,
+          "w": 4,
+          "h": 4
+        },
+        "datasource": {
+          "type": "prometheus",
+          "uid": "prometheus"
+        },
+        "targets": [
+          {
+            "refId": "A",
+            "expr": "sum(demo_active_threads{application=\"hello-keda-demo\"})",
+            "datasource": {
+              "type": "prometheus",
+              "uid": "prometheus"
+            }
+          }
+        ],
+        "options": {
+          "reduceOptions": {
+            "values": false,
+            "calcs": [
+              "lastNotNull"
+            ],
+            "fields": ""
+          },
+          "textMode": "value",
+          "colorMode": "background",
+          "graphMode": "area",
+          "justifyMode": "center",
+          "text": {
+            "titleSize": 12,
+            "valueSize": 64
+          }
+        },
+        "fieldConfig": {
+          "defaults": {
+            "unit": "short",
+            "thresholds": {
+              "mode": "absolute",
+              "steps": [
+                {
+                  "color": "#73BF69",
+                  "value": null
+                },
+                {
+                  "color": "#FADE2A",
+                  "value": 1
+                },
+                {
+                  "color": "#F2495C",
+                  "value": 2
+                }
+              ]
+            }
+          },
+          "overrides": []
+        }
+      },
+      {
+        "id": 11,
+        "title": "\ud83e\udea3 Queue Remaining Slots",
+        "type": "stat",
+        "gridPos": {
+          "x": 20,
+          "y": 5,
+          "w": 4,
+          "h": 4
+        },
+        "datasource": {
+          "type": "prometheus",
+          "uid": "prometheus"
+        },
+        "targets": [
+          {
+            "refId": "A",
+            "expr": "max(demo_queue_remaining_capacity{application=\"hello-keda-demo\"})",
+            "datasource": {
+              "type": "prometheus",
+              "uid": "prometheus"
+            }
+          }
+        ],
+        "options": {
+          "reduceOptions": {
+            "values": false,
+            "calcs": [
+              "lastNotNull"
+            ],
+            "fields": ""
+          },
+          "textMode": "value",
+          "colorMode": "background",
+          "graphMode": "area",
+          "justifyMode": "center",
+          "text": {
+            "titleSize": 12,
+            "valueSize": 64
+          }
+        },
+        "fieldConfig": {
+          "defaults": {
+            "unit": "short",
+            "thresholds": {
+              "mode": "absolute",
+              "steps": [
+                {
+                  "color": "#F2495C",
+                  "value": null
+                },
+                {
+                  "color": "#FADE2A",
+                  "value": 2
+                },
+                {
+                  "color": "#73BF69",
+                  "value": 5
+                }
+              ]
+            }
+          },
+          "overrides": []
+        }
+      },
+      {
+        "id": 101,
+        "type": "row",
+        "title": "\u26a0\ufe0f  ACT 1 \u2014 CPU HPA's Blind Spot",
+        "gridPos": {
+          "x": 0,
+          "y": 9,
+          "w": 24,
+          "h": 1
+        },
+        "collapsed": false,
+        "panels": []
+      },
+      {
+        "id": 20,
+        "title": "\u26a0\ufe0f  HPA Cannot See The Problem \u2014 CPU Flat, Queue Full, Replicas Stuck at 1",
+        "type": "timeseries",
+        "gridPos": {
+          "x": 0,
+          "y": 10,
+          "w": 24,
+          "h": 9
+        },
+        "datasource": {
+          "type": "prometheus",
+          "uid": "prometheus"
+        },
+        "targets": [
+          {
+            "refId": "A",
+            "expr": "sum(rate(container_cpu_usage_seconds_total{namespace=\"demo\",pod=~\"hello-keda-demo.*\",container=\"app\"}[1m])) / sum(kube_pod_container_resource_requests{namespace=\"demo\",resource=\"cpu\",container=\"app\"}) * 100",
+            "datasource": {
+              "type": "prometheus",
+              "uid": "prometheus"
+            },
+            "legendFormat": "\ud83d\udda5\ufe0f CPU Utilisation % (HPA threshold: 80% \u2014 stays very low)"
+          },
+          {
+            "refId": "B",
+            "expr": "max(demo_queue_backlog{application=\"hello-keda-demo\"})",
+            "datasource": {
+              "type": "prometheus",
+              "uid": "prometheus"
+            },
+            "legendFormat": "\ud83d\udd25 Queue Backlog (the real pressure \u2014 totally invisible to HPA)"
+          },
+          {
+            "refId": "C",
+            "expr": "max(kube_deployment_status_replicas{namespace=\"demo\",deployment=\"hello-keda-demo\"})",
+            "datasource": {
+              "type": "prometheus",
+              "uid": "prometheus"
+            },
+            "legendFormat": "\ud83d\udce6 Replicas (stays at 1 \u2014 HPA never triggers)"
+          }
+        ],
+        "options": {
+          "legend": {
+            "displayMode": "list",
+            "placement": "bottom"
+          },
+          "tooltip": {
+            "mode": "multi"
+          }
+        },
+        "fieldConfig": {
+          "defaults": {
+            "unit": "short",
+            "custom": {
+              "drawStyle": "line",
+              "lineInterpolation": "smooth",
+              "lineWidth": 2,
+              "fillOpacity": 15,
+              "gradientMode": "opacity",
+              "spanNulls": true
+            }
+          },
+          "overrides": [
+            {
+              "matcher": {
+                "id": "byName",
+                "options": "\ud83d\udda5\ufe0f CPU Utilisation % (HPA threshold: 80% \u2014 stays very low)"
+              },
+              "properties": [
+                {
+                  "id": "color",
+                  "value": {
+                    "mode": "fixed",
+                    "fixedColor": "#5794F2"
+                  }
+                },
+                {
+                  "id": "custom.lineWidth",
+                  "value": 2
+                },
+                {
+                  "id": "custom.fillOpacity",
+                  "value": 8
+                },
+                {
+                  "id": "thresholds",
+                  "value": {
+                    "mode": "absolute",
+                    "steps": [
+                      {
+                        "color": "green",
+                        "value": null
+                      },
+                      {
+                        "color": "yellow",
+                        "value": 60
+                      },
+                      {
+                        "color": "red",
+                        "value": 80
+                      }
+                    ]
+                  }
+                },
+                {
+                  "id": "custom.thresholdsStyle",
+                  "value": {
+                    "mode": "area"
+                  }
+                }
+              ]
+            },
+            {
+              "matcher": {
+                "id": "byName",
+                "options": "\ud83d\udd25 Queue Backlog (the real pressure \u2014 totally invisible to HPA)"
+              },
+              "properties": [
+                {
+                  "id": "color",
+                  "value": {
+                    "mode": "fixed",
+                    "fixedColor": "#F2495C"
+                  }
+                },
+                {
+                  "id": "custom.lineWidth",
+                  "value": 3
+                },
+                {
+                  "id": "custom.fillOpacity",
+                  "value": 25
+                },
+                {
+                  "id": "thresholds",
+                  "value": {
+                    "mode": "absolute",
+                    "steps": [
+                      {
+                        "color": "green",
+                        "value": null
+                      },
+                      {
+                        "color": "yellow",
+                        "value": 2
+                      },
+                      {
+                        "color": "red",
+                        "value": 4
+                      }
+                    ]
+                  }
+                },
+                {
+                  "id": "custom.thresholdsStyle",
+                  "value": {
+                    "mode": "area"
+                  }
+                }
+              ]
+            },
+            {
+              "matcher": {
+                "id": "byName",
+                "options": "\ud83d\udce6 Replicas (stays at 1 \u2014 HPA never triggers)"
+              },
+              "properties": [
+                {
+                  "id": "color",
+                  "value": {
+                    "mode": "fixed",
+                    "fixedColor": "#B5B5B5"
+                  }
+                },
+                {
+                  "id": "custom.lineWidth",
+                  "value": 3
+                },
+                {
+                  "id": "custom.fillOpacity",
+                  "value": 5
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": 102,
+        "type": "row",
+        "title": "\u2705  ACT 2 \u2014 KEDA Saves The Day",
+        "gridPos": {
+          "x": 0,
+          "y": 19,
+          "w": 24,
+          "h": 1
+        },
+        "collapsed": false,
+        "panels": []
+      },
+      {
+        "id": 30,
+        "title": "\u2705  KEDA: Queue Backlog \u2192 Scale-Out \u2192 429 Errors Drop",
+        "type": "timeseries",
+        "gridPos": {
+          "x": 0,
+          "y": 20,
+          "w": 16,
+          "h": 9
+        },
+        "datasource": {
+          "type": "prometheus",
+          "uid": "prometheus"
+        },
+        "targets": [
+          {
+            "refId": "A",
+            "expr": "max(demo_queue_backlog{application=\"hello-keda-demo\"})",
+            "datasource": {
+              "type": "prometheus",
+              "uid": "prometheus"
+            },
+            "legendFormat": "\ud83d\udd25 Queue Backlog (crosses 3 \u2192 KEDA fires)"
+          },
+          {
+            "refId": "B",
+            "expr": "max(kube_deployment_status_replicas{namespace=\"demo\",deployment=\"hello-keda-demo\"})",
+            "datasource": {
+              "type": "prometheus",
+              "uid": "prometheus"
+            },
+            "legendFormat": "\u26a1 Replicas (KEDA scales 1 \u2192 6)"
+          }
+        ],
+        "options": {
+          "legend": {
+            "displayMode": "list",
+            "placement": "bottom"
+          },
+          "tooltip": {
+            "mode": "multi"
+          }
+        },
+        "fieldConfig": {
+          "defaults": {
+            "unit": "short",
+            "custom": {
+              "drawStyle": "line",
+              "lineInterpolation": "smooth",
+              "lineWidth": 2,
+              "fillOpacity": 15,
+              "gradientMode": "opacity",
+              "spanNulls": true
+            }
+          },
+          "overrides": [
+            {
+              "matcher": {
+                "id": "byName",
+                "options": "\ud83d\udd25 Queue Backlog (crosses 3 \u2192 KEDA fires)"
+              },
+              "properties": [
+                {
+                  "id": "color",
+                  "value": {
+                    "mode": "fixed",
+                    "fixedColor": "#F2495C"
+                  }
+                },
+                {
+                  "id": "custom.lineWidth",
+                  "value": 3
+                },
+                {
+                  "id": "custom.fillOpacity",
+                  "value": 25
+                },
+                {
+                  "id": "thresholds",
+                  "value": {
+                    "mode": "absolute",
+                    "steps": [
+                      {
+                        "color": "green",
+                        "value": null
+                      },
+                      {
+                        "color": "yellow",
+                        "value": 2
+                      },
+                      {
+                        "color": "red",
+                        "value": 4
+                      }
+                    ]
+                  }
+                },
+                {
+                  "id": "custom.thresholdsStyle",
+                  "value": {
+                    "mode": "area"
+                  }
+                }
+              ]
+            },
+            {
+              "matcher": {
+                "id": "byName",
+                "options": "\u26a1 Replicas (KEDA scales 1 \u2192 6)"
+              },
+              "properties": [
+                {
+                  "id": "color",
+                  "value": {
+                    "mode": "fixed",
+                    "fixedColor": "#73BF69"
+                  }
+                },
+                {
+                  "id": "custom.lineWidth",
+                  "value": 4
+                },
+                {
+                  "id": "custom.fillOpacity",
+                  "value": 15
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": 31,
+        "title": "\ud83d\udcca Traffic: 200 OK vs 429 Rejected",
+        "type": "timeseries",
+        "gridPos": {
+          "x": 16,
+          "y": 20,
+          "w": 8,
+          "h": 9
+        },
+        "datasource": {
+          "type": "prometheus",
+          "uid": "prometheus"
+        },
+        "targets": [
+          {
+            "refId": "A",
+            "expr": "sum(rate(http_server_requests_seconds_count{application=\"hello-keda-demo\",status=\"200\"}[1m])) or vector(0)",
+            "datasource": {
+              "type": "prometheus",
+              "uid": "prometheus"
+            },
+            "legendFormat": "\u2705 200 OK"
+          },
+          {
+            "refId": "B",
+            "expr": "sum(rate(http_server_requests_seconds_count{application=\"hello-keda-demo\",status=\"429\"}[1m])) or vector(0)",
+            "datasource": {
+              "type": "prometheus",
+              "uid": "prometheus"
+            },
+            "legendFormat": "\u274c 429 Rejected"
+          }
+        ],
+        "options": {
+          "legend": {
+            "displayMode": "list",
+            "placement": "bottom"
+          },
+          "tooltip": {
+            "mode": "multi"
+          }
+        },
+        "fieldConfig": {
+          "defaults": {
+            "unit": "reqps",
+            "custom": {
+              "drawStyle": "line",
+              "lineInterpolation": "smooth",
+              "lineWidth": 2,
+              "fillOpacity": 15,
+              "gradientMode": "opacity",
+              "spanNulls": true
+            }
+          },
+          "overrides": [
+            {
+              "matcher": {
+                "id": "byName",
+                "options": "\u2705 200 OK"
+              },
+              "properties": [
+                {
+                  "id": "color",
+                  "value": {
+                    "mode": "fixed",
+                    "fixedColor": "#73BF69"
+                  }
+                },
+                {
+                  "id": "custom.lineWidth",
+                  "value": 2
+                },
+                {
+                  "id": "custom.fillOpacity",
+                  "value": 20
+                }
+              ]
+            },
+            {
+              "matcher": {
+                "id": "byName",
+                "options": "\u274c 429 Rejected"
+              },
+              "properties": [
+                {
+                  "id": "color",
+                  "value": {
+                    "mode": "fixed",
+                    "fixedColor": "#F2495C"
+                  }
+                },
+                {
+                  "id": "custom.lineWidth",
+                  "value": 2
+                },
+                {
+                  "id": "custom.fillOpacity",
+                  "value": 20
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": 103,
+        "type": "row",
+        "title": "\u23f1\ufe0f  Latency",
+        "gridPos": {
+          "x": 0,
+          "y": 29,
+          "w": 24,
+          "h": 1
+        },
+        "collapsed": false,
+        "panels": []
+      },
+      {
+        "id": 40,
+        "title": "\u23f1\ufe0f  Latency Percentiles (ms) \u2014 P99 / P95 / P50",
+        "type": "timeseries",
+        "gridPos": {
+          "x": 0,
+          "y": 30,
+          "w": 24,
+          "h": 8
+        },
+        "datasource": {
+          "type": "prometheus",
+          "uid": "prometheus"
+        },
+        "targets": [
+          {
+            "refId": "A",
+            "expr": "1000*histogram_quantile(0.99,sum(rate(http_server_requests_seconds_bucket{application=\"hello-keda-demo\",uri=\"/api/work\"}[1m]))by(le))",
+            "datasource": {
+              "type": "prometheus",
+              "uid": "prometheus"
+            },
+            "legendFormat": "P99"
+          },
+          {
+            "refId": "B",
+            "expr": "1000*histogram_quantile(0.95,sum(rate(http_server_requests_seconds_bucket{application=\"hello-keda-demo\",uri=\"/api/work\"}[1m]))by(le))",
+            "datasource": {
+              "type": "prometheus",
+              "uid": "prometheus"
+            },
+            "legendFormat": "P95"
+          },
+          {
+            "refId": "C",
+            "expr": "1000*histogram_quantile(0.50,sum(rate(http_server_requests_seconds_bucket{application=\"hello-keda-demo\",uri=\"/api/work\"}[1m]))by(le))",
+            "datasource": {
+              "type": "prometheus",
+              "uid": "prometheus"
+            },
+            "legendFormat": "P50"
+          }
+        ],
+        "options": {
+          "legend": {
+            "displayMode": "list",
+            "placement": "bottom"
+          },
+          "tooltip": {
+            "mode": "multi"
+          }
+        },
+        "fieldConfig": {
+          "defaults": {
+            "unit": "ms",
+            "custom": {
+              "drawStyle": "line",
+              "lineInterpolation": "smooth",
+              "lineWidth": 2,
+              "fillOpacity": 15,
+              "gradientMode": "opacity",
+              "spanNulls": true
+            }
+          },
+          "overrides": [
+            {
+              "matcher": {
+                "id": "byName",
+                "options": "P99"
+              },
+              "properties": [
+                {
+                  "id": "color",
+                  "value": {
+                    "mode": "fixed",
+                    "fixedColor": "#F2495C"
+                  }
+                },
+                {
+                  "id": "custom.lineWidth",
+                  "value": 2
+                },
+                {
+                  "id": "custom.fillOpacity",
+                  "value": 5
+                }
+              ]
+            },
+            {
+              "matcher": {
+                "id": "byName",
+                "options": "P95"
+              },
+              "properties": [
+                {
+                  "id": "color",
+                  "value": {
+                    "mode": "fixed",
+                    "fixedColor": "#FF9830"
+                  }
+                },
+                {
+                  "id": "custom.lineWidth",
+                  "value": 2
+                },
+                {
+                  "id": "custom.fillOpacity",
+                  "value": 10
+                }
+              ]
+            },
+            {
+              "matcher": {
+                "id": "byName",
+                "options": "P50"
+              },
+              "properties": [
+                {
+                  "id": "color",
+                  "value": {
+                    "mode": "fixed",
+                    "fixedColor": "#73BF69"
+                  }
+                },
+                {
+                  "id": "custom.lineWidth",
+                  "value": 2
+                },
+                {
+                  "id": "custom.fillOpacity",
+                  "value": 15
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": 104,
+        "type": "row",
+        "title": "\ud83e\uddf5  Saturation \u2014 Thread Pool & Resources",
+        "gridPos": {
+          "x": 0,
+          "y": 38,
+          "w": 24,
+          "h": 1
+        },
+        "collapsed": false,
+        "panels": []
+      },
+      {
+        "id": 50,
+        "title": "\ud83e\uddf5  Thread Pool: Active Threads vs Queue Depth",
+        "type": "timeseries",
+        "gridPos": {
+          "x": 0,
+          "y": 39,
+          "w": 8,
+          "h": 8
+        },
+        "datasource": {
+          "type": "prometheus",
+          "uid": "prometheus"
+        },
+        "targets": [
+          {
+            "refId": "A",
+            "expr": "sum(demo_active_threads{application=\"hello-keda-demo\"})",
+            "datasource": {
+              "type": "prometheus",
+              "uid": "prometheus"
+            },
+            "legendFormat": "Active Threads (max 2 per replica)"
+          },
+          {
+            "refId": "B",
+            "expr": "max(demo_queue_backlog{application=\"hello-keda-demo\"})",
+            "datasource": {
+              "type": "prometheus",
+              "uid": "prometheus"
+            },
+            "legendFormat": "Queue Backlog"
+          },
+          {
+            "refId": "C",
+            "expr": "max(demo_queue_remaining_capacity{application=\"hello-keda-demo\"})",
+            "datasource": {
+              "type": "prometheus",
+              "uid": "prometheus"
+            },
+            "legendFormat": "Queue Remaining Capacity"
+          }
+        ],
+        "options": {
+          "legend": {
+            "displayMode": "list",
+            "placement": "bottom"
+          },
+          "tooltip": {
+            "mode": "multi"
+          }
+        },
+        "fieldConfig": {
+          "defaults": {
+            "unit": "short",
+            "custom": {
+              "drawStyle": "line",
+              "lineInterpolation": "smooth",
+              "lineWidth": 2,
+              "fillOpacity": 15,
+              "gradientMode": "opacity",
+              "spanNulls": true
+            }
+          },
+          "overrides": [
+            {
+              "matcher": {
+                "id": "byName",
+                "options": "Active Threads (max 2 per replica)"
+              },
+              "properties": [
+                {
+                  "id": "color",
+                  "value": {
+                    "mode": "fixed",
+                    "fixedColor": "#BC8CFF"
+                  }
+                },
+                {
+                  "id": "custom.lineWidth",
+                  "value": 2
+                },
+                {
+                  "id": "custom.fillOpacity",
+                  "value": 20
+                }
+              ]
+            },
+            {
+              "matcher": {
+                "id": "byName",
+                "options": "Queue Backlog"
+              },
+              "properties": [
+                {
+                  "id": "color",
+                  "value": {
+                    "mode": "fixed",
+                    "fixedColor": "#F2495C"
+                  }
+                },
+                {
+                  "id": "custom.lineWidth",
+                  "value": 2
+                },
+                {
+                  "id": "custom.fillOpacity",
+                  "value": 25
+                }
+              ]
+            },
+            {
+              "matcher": {
+                "id": "byName",
+                "options": "Queue Remaining Capacity"
+              },
+              "properties": [
+                {
+                  "id": "color",
+                  "value": {
+                    "mode": "fixed",
+                    "fixedColor": "#73BF69"
+                  }
+                },
+                {
+                  "id": "custom.lineWidth",
+                  "value": 1
+                },
+                {
+                  "id": "custom.fillOpacity",
+                  "value": 8
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": 51,
+        "title": "\ud83d\udda5\ufe0f  CPU Usage \u2014 All Pods (cores)",
+        "type": "timeseries",
+        "gridPos": {
+          "x": 8,
+          "y": 39,
+          "w": 8,
+          "h": 8
+        },
+        "datasource": {
+          "type": "prometheus",
+          "uid": "prometheus"
+        },
+        "targets": [
+          {
+            "refId": "A",
+            "expr": "sum(rate(container_cpu_usage_seconds_total{namespace=\"demo\",pod=~\"hello-keda-demo.*\",container=\"app\"}[1m]))",
+            "datasource": {
+              "type": "prometheus",
+              "uid": "prometheus"
+            },
+            "legendFormat": "Total CPU (cores)"
+          },
+          {
+            "refId": "B",
+            "expr": "sum(rate(container_cpu_usage_seconds_total{namespace=\"demo\",pod=~\"hello-keda-demo.*\",container=\"app\"}[1m])) / sum(kube_pod_container_resource_requests{namespace=\"demo\",resource=\"cpu\",container=\"app\"}) * 100",
+            "datasource": {
+              "type": "prometheus",
+              "uid": "prometheus"
+            },
+            "legendFormat": "CPU Utilisation %"
+          }
+        ],
+        "options": {
+          "legend": {
+            "displayMode": "list",
+            "placement": "bottom"
+          },
+          "tooltip": {
+            "mode": "multi"
+          }
+        },
+        "fieldConfig": {
+          "defaults": {
+            "unit": "short",
+            "custom": {
+              "drawStyle": "line",
+              "lineInterpolation": "smooth",
+              "lineWidth": 2,
+              "fillOpacity": 15,
+              "gradientMode": "opacity",
+              "spanNulls": true
+            }
+          },
+          "overrides": [
+            {
+              "matcher": {
+                "id": "byName",
+                "options": "Total CPU (cores)"
+              },
+              "properties": [
+                {
+                  "id": "color",
+                  "value": {
+                    "mode": "fixed",
+                    "fixedColor": "#5794F2"
+                  }
+                },
+                {
+                  "id": "custom.lineWidth",
+                  "value": 2
+                },
+                {
+                  "id": "custom.fillOpacity",
+                  "value": 20
+                }
+              ]
+            },
+            {
+              "matcher": {
+                "id": "byName",
+                "options": "CPU Utilisation %"
+              },
+              "properties": [
+                {
+                  "id": "color",
+                  "value": {
+                    "mode": "fixed",
+                    "fixedColor": "#FADE2A"
+                  }
+                },
+                {
+                  "id": "custom.lineWidth",
+                  "value": 2
+                },
+                {
+                  "id": "custom.fillOpacity",
+                  "value": 10
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": 52,
+        "title": "\ud83d\udcbe  Memory \u2014 Working Set (all pods)",
+        "type": "timeseries",
+        "gridPos": {
+          "x": 16,
+          "y": 39,
+          "w": 8,
+          "h": 8
+        },
+        "datasource": {
+          "type": "prometheus",
+          "uid": "prometheus"
+        },
+        "targets": [
+          {
+            "refId": "A",
+            "expr": "sum(container_memory_working_set_bytes{namespace=\"demo\",pod=~\"hello-keda-demo.*\",container=\"app\"})",
+            "datasource": {
+              "type": "prometheus",
+              "uid": "prometheus"
+            },
+            "legendFormat": "Memory Working Set"
+          }
+        ],
+        "options": {
+          "legend": {
+            "displayMode": "list",
+            "placement": "bottom"
+          },
+          "tooltip": {
+            "mode": "multi"
+          }
+        },
+        "fieldConfig": {
+          "defaults": {
+            "unit": "bytes",
+            "custom": {
+              "drawStyle": "line",
+              "lineInterpolation": "smooth",
+              "lineWidth": 2,
+              "fillOpacity": 15,
+              "gradientMode": "opacity",
+              "spanNulls": true
+            }
+          },
+          "overrides": [
+            {
+              "matcher": {
+                "id": "byName",
+                "options": "Memory Working Set"
+              },
+              "properties": [
+                {
+                  "id": "color",
+                  "value": {
+                    "mode": "fixed",
+                    "fixedColor": "#FF9830"
+                  }
+                },
+                {
+                  "id": "custom.lineWidth",
+                  "value": 2
+                },
+                {
+                  "id": "custom.fillOpacity",
+                  "value": 25
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": 105,
+        "type": "row",
+        "title": "\ud83d\udccb Application Logs",
+        "gridPos": {
+          "x": 0,
+          "y": 47,
+          "w": 24,
+          "h": 1
+        },
+        "collapsed": false,
+        "panels": []
+      },
+      {
+        "id": 60,
+        "title": "\ud83d\udccb Application Logs (Live)",
+        "type": "logs",
+        "gridPos": {
+          "x": 0,
+          "y": 48,
+          "w": 24,
+          "h": 8
+        },
+        "datasource": {
+          "type": "loki",
+          "uid": "loki"
+        },
+        "targets": [
+          {
+            "refId": "A",
+            "expr": "{app=\"hello-keda-demo\", namespace=\"demo\"} |= \"429\" | regexp \"traceId=(?P<traceId>\\\\w+)\"",
+            "datasource": {
+              "type": "loki",
+              "uid": "loki"
+            }
+          }
+        ],
+        "options": {
+          "showLabels": false,
+          "showTime": true,
+          "sortOrder": "Descending",
+          "dedupStrategy": "exact",
+          "wrapLogMessage": true,
+          "enableLogDetails": true
+        },
+        "fieldConfig": {
+          "defaults": {},
+          "overrides": []
+        }
+      }
+    ],
+    "time": {
+      "from": "now-15m",
+      "to": "now"
+    },
+    "timepicker": {},
+    "style": "dark"
+  },
+  "overwrite": true,
+  "folderUid": ""
+}
