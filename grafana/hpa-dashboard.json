@@ -91,7 +91,7 @@
     },
     {
       "id": 2,
-      "title": "\u26a1 Replicas (KEDA target: 1\u21928)",
+      "title": "\u26a1 Replicas (KEDA target: 0\u21928)",
       "type": "stat",
       "gridPos": {
         "x": 4,

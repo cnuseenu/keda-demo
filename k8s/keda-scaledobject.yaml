@@ -6,7 +6,7 @@ metadata:
 spec:
   scaleTargetRef:
     name: hello-keda-demo
-  minReplicaCount: 1
+  minReplicaCount: 0
   maxReplicaCount: 8
   pollingInterval: 5
   cooldownPeriod: 30

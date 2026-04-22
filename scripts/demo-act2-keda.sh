@@ -11,7 +11,7 @@ GREEN='\033[0;32m'; RED='\033[0;31m'; YELLOW='\033[1;33m'; NC='\033[0m'; BOLD='\
 
 echo ""
 echo -e "${BOLD}\u2554\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2557${NC}"
-echo -e "${BOLD}\u2551          ACT 2 \u2014 KEDA: Reliable Auto-Scaling       \u2551${NC}"
+echo -e "${BOLD}\u2551          ACT 2 \u2014 KEDA: Scale from Zero to Hero           \u2551${NC}"
 echo -e "${BOLD}\u255a\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u255d${NC}"
 echo ""
 
@@ -22,9 +22,22 @@ kubectl delete scaledobject hello-keda-demo-so -n demo --ignore-not-found=true
 kubectl delete hpa keda-hpa-hello-keda-demo-so -n demo --ignore-not-found=true
 sleep 2
 
+# ── 2. Scale to ZERO — the magic trick ──────────────────────────────────────
+echo "\u25ba Scaling to ZERO pods — watch it wake on demand..."
+kubectl scale deployment hello-keda-demo --replicas=0 -n demo
+for i in $(seq 1 30); do
+  COUNT=$(kubectl get pods -n demo --no-headers 2>/dev/null | wc -l | tr -d ' ')
+  if [ "$COUNT" -eq 0 ]; then
+    echo -e "   ${GREEN}\u2705 Zero pods confirmed — no app running, no cost!${NC}"
+    break
+  fi
+  echo "   Waiting for pods to terminate ($i/30) — $COUNT pod(s) remain..."
+  sleep 3
+done
+
 # ── 3. Apply KEDA ScaledObject ──────────────────────────────────────────────────
-echo "\u25ba Applying KEDA ScaledObject (minReplicas=1)..."
-echo "   Trigger 1: network traffic > 100KB/s  → start scaling"
+echo "\u25ba Applying KEDA ScaledObject (minReplicas=0)..."
+echo "   Trigger 1: network traffic > 100KB/s  → wake from zero"
 echo "   Trigger 2: user_impact_score > 15     → scale 1→N pods"
 kubectl apply -f k8s/keda-scaledobject.yaml
 sleep 3
@@ -44,9 +57,9 @@ done
 
 echo ""
 echo -e "${GREEN}\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501${NC}"
-echo -e "${GREEN}  \u2b50 1 POD MINIMUM. KEDA is watching. Load starts in 20s.${NC}"
-echo -e "${GREEN}     Step 1: traffic detected  \u2192 pod handles initial load${NC}"
-echo -e "${GREEN}     Step 2: user_impact > 15  \u2192 scales to N pods safely${NC}"
+echo -e "${GREEN}  \u2b50 ZERO PODS. KEDA is watching. Load starts in 20s.${NC}"
+echo -e "${GREEN}     Step 1: traffic detected  \u2192 pod wakes from zero${NC}"
+echo -e "${GREEN}     Step 2: user_impact > 15  \u2192 scales to N pods${NC}"
 echo -e "${GREEN}     Step 3: queue drains       \u2192 impact drops \u2192 WOW!${NC}"
 echo ""
 echo -e "${GREEN}  \U0001f449 OPEN GRAFANA: http://localhost:3001/d/keda-story-demo${NC}"

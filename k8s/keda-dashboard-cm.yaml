@@ -100,7 +100,7 @@ data:
         },
         {
           "id": 2,
-          "title": "\u26a1 Replicas (KEDA target: 1\u21928)",
+          "title": "\u26a1 Replicas (KEDA target: 0\u21928)",
           "type": "stat",
           "gridPos": {
             "x": 4,
@@ -1313,7 +1313,7 @@ data:
               {
                 "matcher": {
                   "id": "byName",
-                  "options": "\u26a1 Replicas (KEDA scales 1 \u2192 8)"
+                  "options": "\u26a1 Replicas (KEDA scales 0 \u2192 8)"
                 },
                 "properties": [
                   {
@@ -1338,7 +1338,7 @@ data:
         },
         {
           "id": 301,
-          "title": "\u26a1 Replicas (KEDA scales 1 \u2192 8)",
+          "title": "\u26a1 Replicas (KEDA scales 0 \u2192 8)",
           "type": "timeseries",
           "gridPos": {
             "x": 8,
@@ -1358,7 +1358,7 @@ data:
                 "type": "prometheus",
                 "uid": "prometheus"
               },
-              "legendFormat": "\u26a1 Replicas (KEDA scales 1 \u2192 8)"
+              "legendFormat": "\u26a1 Replicas (KEDA scales 0 \u2192 8)"
             }
           ],
           "options": {
@@ -1435,7 +1435,7 @@ data:
               {
                 "matcher": {
                   "id": "byName",
-                  "options": "\u26a1 Replicas (KEDA scales 1 \u2192 8)"
+                  "options": "\u26a1 Replicas (KEDA scales 0 \u2192 8)"
                 },
                 "properties": [
                   {
