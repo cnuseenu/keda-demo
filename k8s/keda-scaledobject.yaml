@@ -6,10 +6,15 @@ metadata:
 spec:
   scaleTargetRef:
     name: hello-keda-demo
-  minReplicaCount: 0
-  maxReplicaCount: 6
+  minReplicaCount: 1
+  maxReplicaCount: 8
   pollingInterval: 5
   cooldownPeriod: 30
+  advanced:
+    horizontalPodAutoscalerConfig:
+      behavior:
+        scaleDown:
+          stabilizationWindowSeconds: 300
   triggers:
 
     # ─────────────────────────────────────────────
@@ -30,7 +35,7 @@ spec:
         serverAddress: http://kube-prometheus-stack-prometheus.monitoring.svc.cluster.local:9090
         metricName: demo_user_impact_score
         query: max(demo_user_impact_score{application="hello-keda-demo"})
-        threshold: "20"
+        threshold: "15"
         metricType: Value
 
     # ─────────────────────────────────────────────

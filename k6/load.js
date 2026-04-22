@@ -45,10 +45,11 @@ export const options = {
 };
 
 export default function () {
-  // 8s sleep: threads stay blocked → CPU stays flat → HPA stays blind
-  // (8s is enough to saturate the pool and short enough to drain fast after scale-out)
-  let res = http.get('http://localhost:8080/api/work?sleepMs=8000', {
+  // 3s sleep: threads stay blocked → CPU stays flat → HPA stays blind
+  // (3s is enough to saturate the pool and short enough to drain fast after scale-out)
+  let res = http.get('http://localhost:8080/api/work?sleepMs=3000', {
     timeout: '20s',
+    headers: { 'Connection': 'close' },
   });
 
   // ── Option A: Retry on 429 ──────────────────────────────────────────────
@@ -60,8 +61,11 @@ export default function () {
 
   while (res.status === 429 && attempts < MAX_RETRIES) {
     console.log(`[VU ${__VU}] 429 → backing off 5s → retry (KEDA scaling should help)...`);
-    sleep(5); // short wait — 8s threads drain fast, 5s is enough
-    res = http.get('http://localhost:8080/api/work?sleepMs=8000', { timeout: '20s' });
+    sleep(5); // short wait — 3s threads drain fast, 5s is enough
+    res = http.get('http://localhost:8080/api/work?sleepMs=3000', { 
+      timeout: '20s', 
+      headers: { 'Connection': 'close' } 
+    });
     attempts++;
   }
 

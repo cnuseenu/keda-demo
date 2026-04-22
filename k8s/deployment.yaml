@@ -30,7 +30,7 @@ spec:
               cpu: "150m"      # Low request: HPA Act 1 math stays correct
               memory: "256Mi"
             limits:
-              cpu: "500m"      # Hard cap prevents runaway JVM startup bursts
+              cpu: "250m"      # Hard cap prevents runaway JVM startup bursts
               memory: "384Mi"
           readinessProbe:
             httpGet:

@@ -91,7 +91,7 @@
     },
     {
       "id": 2,
-      "title": "\u26a1 Replicas (KEDA target: 1\u21926)",
+      "title": "\u26a1 Replicas (KEDA target: 1\u21928)",
       "type": "stat",
       "gridPos": {
         "x": 4,
@@ -358,7 +358,7 @@
       "targets": [
         {
           "refId": "A",
-          "expr": "sum(rate(container_cpu_usage_seconds_total{namespace=\"demo\",pod=~\"hello-keda-demo.*\",container=\"app\"}[1m])) / sum(kube_pod_container_resource_limits{namespace=\"demo\",resource=\"cpu\",container=\"app\"}) * 100",
+          "expr": "sum(rate(container_cpu_usage_seconds_total{namespace=\"demo\",pod=~\"hello-keda-demo.*\",container=\"app\"}[1m])) / sum(kube_node_status_allocatable{resource=\"cpu\"}) * 100",
           "datasource": {
             "type": "prometheus",
             "uid": "prometheus"
@@ -696,7 +696,7 @@
       "targets": [
         {
           "refId": "A",
-          "expr": "sum(rate(container_cpu_usage_seconds_total{namespace=\"demo\",pod=~\"hello-keda-demo.*\",container=\"app\"}[1m])) / sum(kube_pod_container_resource_requests{namespace=\"demo\",resource=\"cpu\",container=\"app\"}) * 100",
+          "expr": "sum(rate(container_cpu_usage_seconds_total{namespace=\"demo\",pod=~\"hello-keda-demo.*\",container=\"app\"}[1m])) / sum(kube_node_status_allocatable{resource=\"cpu\"}) * 100",
           "datasource": {
             "type": "prometheus",
             "uid": "prometheus"
@@ -1600,7 +1600,7 @@
         },
         {
           "refId": "B",
-          "expr": "sum(rate(container_cpu_usage_seconds_total{namespace=\"demo\",pod=~\"hello-keda-demo.*\",container=\"app\"}[1m])) / sum(kube_pod_container_resource_requests{namespace=\"demo\",resource=\"cpu\",container=\"app\"}) * 100",
+          "expr": "sum(rate(container_cpu_usage_seconds_total{namespace=\"demo\",pod=~\"hello-keda-demo.*\",container=\"app\"}[1m])) / sum(kube_node_status_allocatable{resource=\"cpu\"}) * 100",
           "datasource": {
             "type": "prometheus",
             "uid": "prometheus"

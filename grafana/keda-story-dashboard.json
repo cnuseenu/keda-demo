@@ -91,7 +91,7 @@
     },
     {
       "id": 2,
-      "title": "\u26a1 Replicas (KEDA target: 1\u21926)",
+      "title": "\u26a1 Replicas (KEDA target: 1\u21928)",
       "type": "stat",
       "gridPos": {
         "x": 4,
@@ -358,7 +358,7 @@
       "targets": [
         {
           "refId": "A",
-          "expr": "sum(rate(container_cpu_usage_seconds_total{namespace=\"demo\",pod=~\"hello-keda-demo.*\",container=\"app\"}[1m])) / sum(kube_pod_container_resource_limits{namespace=\"demo\",resource=\"cpu\",container=\"app\"}) * 100",
+          "expr": "sum(rate(container_cpu_usage_seconds_total{namespace=\"demo\",pod=~\"hello-keda-demo.*\",container=\"app\"}[1m])) / sum(kube_node_status_allocatable{resource=\"cpu\"}) * 100",
           "datasource": {
             "type": "prometheus",
             "uid": "prometheus"
@@ -696,7 +696,7 @@
       "targets": [
         {
           "refId": "A",
-          "expr": "sum(rate(container_cpu_usage_seconds_total{namespace=\"demo\",pod=~\"hello-keda-demo.*\",container=\"app\"}[1m])) / sum(kube_pod_container_resource_requests{namespace=\"demo\",resource=\"cpu\",container=\"app\"}) * 100",
+          "expr": "sum(rate(container_cpu_usage_seconds_total{namespace=\"demo\",pod=~\"hello-keda-demo.*\",container=\"app\"}[1m])) / sum(kube_node_status_allocatable{resource=\"cpu\"}) * 100",
           "datasource": {
             "type": "prometheus",
             "uid": "prometheus"
@@ -1304,7 +1304,7 @@
           {
             "matcher": {
               "id": "byName",
-              "options": "\u26a1 Replicas (KEDA scales 1 \u2192 6)"
+              "options": "\u26a1 Replicas (KEDA scales 1 \u2192 8)"
             },
             "properties": [
               {
@@ -1329,7 +1329,7 @@
     },
     {
       "id": 301,
-      "title": "\u26a1 Replicas (KEDA scales 1 \u2192 6)",
+      "title": "\u26a1 Replicas (KEDA scales 1 \u2192 8)",
       "type": "timeseries",
       "gridPos": {
         "x": 8,
@@ -1349,7 +1349,7 @@
             "type": "prometheus",
             "uid": "prometheus"
           },
-          "legendFormat": "\u26a1 Replicas (KEDA scales 1 \u2192 6)"
+          "legendFormat": "\u26a1 Replicas (KEDA scales 1 \u2192 8)"
         }
       ],
       "options": {
@@ -1426,7 +1426,7 @@
           {
             "matcher": {
               "id": "byName",
-              "options": "\u26a1 Replicas (KEDA scales 1 \u2192 6)"
+              "options": "\u26a1 Replicas (KEDA scales 1 \u2192 8)"
             },
             "properties": [
               {
@@ -1962,7 +1962,7 @@
         },
         {
           "refId": "B",
-          "expr": "sum(rate(container_cpu_usage_seconds_total{namespace=\"demo\",pod=~\"hello-keda-demo.*\",container=\"app\"}[1m])) / sum(kube_pod_container_resource_requests{namespace=\"demo\",resource=\"cpu\",container=\"app\"}) * 100",
+          "expr": "sum(rate(container_cpu_usage_seconds_total{namespace=\"demo\",pod=~\"hello-keda-demo.*\",container=\"app\"}[1m])) / sum(kube_node_status_allocatable{resource=\"cpu\"}) * 100",
           "datasource": {
             "type": "prometheus",
             "uid": "prometheus"

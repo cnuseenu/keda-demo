@@ -13,8 +13,8 @@ public class AsyncConfig {
     @Bean(name = "demoExecutor")
     public ThreadPoolTaskExecutor demoExecutor() {
         ThreadPoolTaskExecutor executor = new ThreadPoolTaskExecutor();
-        executor.setCorePoolSize(2);
-        executor.setMaxPoolSize(2);
+        executor.setCorePoolSize(3);
+        executor.setMaxPoolSize(3);
         executor.setQueueCapacity(5);
         executor.setThreadNamePrefix("demo-worker-");
         executor.setRejectedExecutionHandler(new ThreadPoolExecutor.AbortPolicy());

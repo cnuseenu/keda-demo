@@ -88,11 +88,11 @@ public class WorkService {
 
     public double getUserImpactScore() {
         int queue = getQueueSize();
-        int active = getActiveThreads();
-        int rejectedRecentBoost = Instant.now().minusSeconds(60).isBefore(lastRejectionAt) ? 5 : 0;
-        // Score breakdown: queue pressure (max 80) + thread saturation (max 20) + rejection signal (5)
-        // Now using elastic weights: queue=8, active=5
-        double score = (queue * 12.0) + (active * 10.0) + rejectedRecentBoost;
+        int rejectedRecentBoost = Instant.now().minusSeconds(60).isBefore(lastRejectionAt) ? 10 : 0;
+        
+        // Score breakdown: only count people WAITING (queue) or FAILING (rejection).
+        // If everyone has a thread, impact is 0.
+        double score = (queue * 20.0) + rejectedRecentBoost;
         return Math.min(100.0, score);
     }
 }
