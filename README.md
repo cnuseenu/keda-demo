@@ -82,10 +82,7 @@ Import the dashboard JSON:
 The app publishes a simple gauge:
 
 ```text
-user_impact = min(100,
-  queueBacklog * 12 +
-  activeThreads * 10 +
-  rejectedRequestsDelta * 20)
+userImpactScore = min(100, queueBacklog * 20 + rejectedRecentBoost)
 ```
 
 Interpretation:
